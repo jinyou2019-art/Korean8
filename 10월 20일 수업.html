@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수어 전자교과서: 2분할 학습 페이지</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (아이콘 사용) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 사용자 지정 스타일 */
+        body {
+            font-family: 'Inter', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            min-height: 100vh;
+        }
+        /* 각 레슨 링크에 적용될 고유 배경 색상 */
+        .lesson-link-1 { background-color: #e9f5ff; color: #007bff; border-left: 5px solid #007bff; }
+        .lesson-link-2 { background-color: #e6f9ed; color: #28a745; border-left: 5px solid #28a745; }
+        .lesson-link-3 { background-color: #fff3e6; color: #fd7e14; border-left: 5px solid #fd7e14; }
+        .lesson-link-4 { background-color: #f6e9f9; color: #6f42c1; border-left: 5px solid #6f42c1; }
+        .lesson-link:hover { transform: translateY(-1px); }
+        .lesson-link { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 헤더: 전체 폭 사용 -->
+    <header class="bg-blue-700 text-white p-6 md:p-8 shadow-xl">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-1">
+                <i class="fas fa-hand-paper mr-3"></i> 수어 전자교과서
+            </h1>
+            <p class="text-md opacity-90">환영합니다! 쉽고 재미있는 수어의 세계로 초대합니다.</p>
+        </div>
+    </header>
+
+    <nav class="bg-white p-4 shadow-md sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto flex justify-center space-x-4">
+            <button class="nav-button bg-gray-200 hover:bg-blue-500 hover:text-white text-gray-700 font-bold py-2 px-4 rounded-full transition duration-200" onclick="scrollToTOC()">자기소개</button>
+            <button class="nav-button bg-gray-200 hover:bg-blue-500 hover:text-white text-gray-700 font-bold py-2 px-4 rounded-full transition duration-200" onclick="scrollToTOC()">학교</button>
+            <button class="nav-button bg-gray-200 hover:bg-blue-500 hover:text-white text-gray-700 font-bold py-2 px-4 rounded-full transition duration-200" onclick="scrollToTOC()">여행</button>
+            <button class="nav-button bg-gray-200 hover:bg-blue-500 hover:text-white text-gray-700 font-bold py-2 px-4 rounded-full transition duration-200" onclick="scrollToTOC()">운동</button>
+            <button class="nav-button bg-gray-200 hover:bg-blue-500 hover:text-white text-gray-700 font-bold py-2 px-4 rounded-full transition duration-200" onclick="scrollToTOC()">과일</button>
+        </div>
+    </nav>
+    
+    <!-- 당신의 이름은 무엇인가요? : 문장 입력 및 출력 영역 추가 ) -->
+    <section class="max-w-6xl mx-auto p-4 md:p-8 bg-white rounded-xl shadow-lg mt-4 mb-8">
+        <h3 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2 flex items-center">
+            <i class="fas fa-keyboard mr-2 text-blue-500"></i> 
+        </h3>
+        
+        <!-- 출력 영역 -->
+        <div id="outputArea1" class="bg-gray-100 p-4 rounded-lg text-gray-800 border border-gray-200 min-h-[50px] flex items-center mb-4">
+            여기에 내용이 출력될 예정입니다. (입력 완료 버튼을 눌러보세요.)
+        </div>
+        
+        <!-- 입력 필드 및 버튼 -->
+        <div class="flex flex-col sm:flex-row gap-3 items-center">
+            <label for="ccc01" class="font-medium text-gray-600 shrink-0">이름을 적어주세요:</label>
+            <input type="text" id="ccc01" class="flex-grow border border-gray-300 p-2 rounded-lg focus:ring-blue-500 focus:border-blue-500 min-w-0 shadow-sm" placeholder="당신의 이름이 궁금해요.">
+            <button id="inputCompleteBtn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-150 shrink-0">
+                입력 완료
+            </button>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠 영역: 2:8 분할 (md 이상) -->
+    <main class="max-w-6xl mx-auto p-4 md:p-8 flex flex-col md:flex-row gap-6">
+        
+        <!-- 왼쪽 목차 사이드바 (25%) -->
+        <div id="toc-sidebar" class="w-full md:w-1/4">
+            <!-- 목차 링크가 여기에 렌더링됩니다. (JS) -->
+        </div>
+        
+        <!-- 오른쪽 학습 내용 표시 영역 (75%) -->
+        <!-- min-h-[80vh]를 추가하여 내용 영역의 높이를 확보하여 iframe이 잘 보이도록 합니다. -->
+        <div id="content-display" class="w-full md:w-3/4 min-h-screen md:min-h-[80vh]">
+            <!-- 초기 소개 또는 레슨 내용이 여기에 렌더링됩니다. (JS) -->
+        </div>
+        
+    </main>
+
+    <script>
+        // API 키는 사용하지 않으므로 빈 문자열로 둡니다.
+        const apiKey = "";
+        
+        // 1. 레슨 데이터 정의
+        const lessonData = [
+            // 레슨 1: 외부 웹페이지 (iframe 로드)
+            { id: 1, title: "1. 한국수어란? ", icon: "fa-book-open", isExternal: true, targetBlank: false, url: "https://www.korean.go.kr/front/page/pageView.do?page_id=P000300&mn_id=202", content: [] },
+            
+            { 
+                id: 2, 
+                title: "2. 인사말 배우기", 
+                icon: "fa-handshake", 
+                isExternal: false, 
+                targetBlank: false,
+                content: [
+                    { type: "heading", text: "기본 인사: '안녕하세요'" },
+                    { type: "text", text: "오른손 손바닥이 위로 향하게 하고, 가슴 앞에서 손등을 위로 뒤집듯이 손목을 돌립니다. (마치 밥그릇을 엎는 동작과 비슷합니다.)" },
+                    { type: "example", text: "응용: 아침 인사, 저녁 인사 등 모든 상황에서 사용 가능" },
+
+                    { type: "heading", text: "감사 표현: '감사합니다'" },
+                    { type: "text", text: "오른손 엄지손가락을 편 채로 턱에 갖다 댑니다. 이후 엄지손가락을 펴고 손을 가슴 쪽으로 끌어당깁니다. 이 동작은 '좋다'는 의미와 연결됩니다." },
+                    { type: "example", text: "주의: 표정은 항상 밝고 온화하게." },
+                    
+                    { type: "heading", text: "헤어짐: '다음에 봐요/안녕히 가세요'" },
+                    { type: "text", text: "오른손을 펼쳐 손바닥이 앞으로 향하게 한 후, 손가락을 쥐었다 폈다 하며 흔듭니다. (일반적인 손 흔들기 동작과 유사합니다.)" },
+                ] 
+            },
+            
+            // 레슨 3: 유튜브 영상 (iframe 로드)
+            { 
+                id: 3, 
+                title: "3. 자기소개 (영상 학습)", 
+                icon: "fa-video", 
+                isExternal: true, 
+                targetBlank: false,
+                url: "https://www.youtube.com/embed/28kn2IQEWRk?start=629", 
+                content: [] 
+            },
+            
+            // 레슨 4: 새 창 열기로 변경
+            { 
+                id: 4, 
+                title: "4. 바토너스 수어배우기", // 제목 변경
+                icon: "fa-external-link-alt", // 외부 링크 아이콘
+                isExternal: false, // iframe으로 로드하지 않음
+                targetBlank: true, // 새 창 열기 활성화
+                url: "https://slapp.batoners.org/sllearning/citizen_keris14/", 
+                content: [] // 내용 제거
+            },
+        ];
+
+        // 2. DOM 요소 및 상태 관리
+        const tocSidebar = document.getElementById('toc-sidebar');
+        const contentDisplay = document.getElementById('content-display');
+        let currentLessonId = null; // 현재 선택된 레슨 ID를 추적
+
+        // 3. 목차 렌더링 함수 (Sidebar 전용)
+        function renderTOC() {
+            let tocHtml = `
+                <!-- 목차 구역: sticky 적용으로 스크롤 시 고정 -->
+                <section class="bg-white p-4 rounded-xl shadow-2xl sticky top-4">
+                    <h2 class="text-xl font-bold text-blue-700 mb-4 border-b pb-2 flex items-center">
+                        <i class="fas fa-list-ul mr-2"></i> 학습 목차
+                    </h2>
+                    <nav class="space-y-3">
+            `;
+
+            lessonData.forEach((lesson) => {
+                const isActive = lesson.id === currentLessonId;
+                // 활성 상태일 때 ring과 shadow 추가
+                const activeClass = isActive ? 'ring-4 ring-blue-300 shadow-xl' : 'hover:shadow-lg'; 
+                
+                let iconHtml = '';
+                if (lesson.targetBlank) {
+                    // 새 창 열기 아이콘
+                    iconHtml = '<i class="fas fa-external-link-square-alt text-blue-500 text-base"></i>'; 
+                } else if (lesson.isExternal) {
+                    // iframe 로드 아이콘 (유튜브 또는 일반 외부 링크)
+                    iconHtml = lesson.id === 3 ? '<i class="fab fa-youtube text-red-600 text-base"></i>' : '<i class="fas fa-external-link-alt text-xs opacity-70"></i>';
+                }
+
+                // 모든 레슨 링크는 renderLesson을 호출
+                tocHtml += `
+                    <a href="#" onclick="event.preventDefault(); renderLesson(${lesson.id})" class="lesson-link lesson-link-${lesson.id} block rounded-lg p-3 cursor-pointer ${activeClass}">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="font-bold">${lesson.title}</span>
+                            ${iconHtml}
+                        </div>
+                    </a>
+                `;
+            });
+
+            tocHtml += `
+                    </nav>
+                </section>
+            `;
+            tocSidebar.innerHTML = tocHtml;
+        }
+
+        // 4. 초기 소개 콘텐츠 렌더링 함수 (Main Content Area 전용)
+        function renderInitialContent() {
+            currentLessonId = null; // 초기화 시 선택 상태 해제
+            renderTOC(); // 목차 업데이트
+            const introHtml = `
+                <section class="bg-white p-6 md:p-10 rounded-xl shadow-2xl h-full">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-blue-700 mb-6 border-b-4 pb-3 border-blue-100 flex items-center">
+                        <i class="fas fa-chalkboard-teacher mr-4"></i> 교과서 시작하기
+                    </h2>
+                    <div class="text-xl space-y-4 text-gray-700">
+                        <p>왼쪽 **<span class="text-blue-600 font-semibold">학습 목차</span>**에서 원하는 단원을 선택하여 학습을 시작하세요. 이 전자교과서는 한국 수어의 기초부터 실생활 표현까지 단계별로 안내합니다.</p>
+                        <p>흥미로운 동작 설명과 학습 팁을 통해 수어를 쉽고 재미있게 익힐 수 있습니다. 학습 진도를 스스로 조절하며 수어 능력을 향상시켜 보세요!</p>
+                        <div class="mt-10 p-5 bg-blue-50 rounded-lg border border-blue-200">
+                            <p class="text-base italic text-gray-600">
+                                <i class="fas fa-info-circle mr-1 text-blue-500"></i> 수어는 손동작(수형), 위치(수위), 동작(수동), 방향(수향), 비수지 기호(얼굴 표정, 입모양 등)의 복합적인 요소로 이루어집니다. 본 교과서의 설명은 이해를 돕기 위한 핵심 동작 위주입니다.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            `;
+            contentDisplay.innerHTML = introHtml;
+        }
+
+
+        // 5. 레슨 내용 렌더링 함수 (Main Content Area 전용)
+        function renderLesson(id) {
+            currentLessonId = id; // 현재 선택된 레슨 ID 업데이트
+            const lesson = lessonData.find(l => l.id === id);
+            
+            // 활성 상태 하이라이트를 위해 목차를 다시 렌더링
+            renderTOC(); 
+
+            if (!lesson) return;
+
+            // --- 새 창 열기 처리 (targetBlank: true) ---
+            if (lesson.targetBlank) {
+                // 1. URL을 새 창에서 엽니다.
+                window.open(lesson.url, '_blank');
+                
+                // 2. 오른쪽 패널에 사용자 안내 메시지 및 초기 화면 복귀 버튼 렌더링
+                const newWindowHtml = `
+                    <section class="bg-white p-6 md:p-10 rounded-xl shadow-2xl h-full flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-external-link-square-alt text-5xl text-blue-500 mb-6 animate-pulse"></i>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-3">
+                            ${lesson.title}
+                        </h2>
+                        <p class="text-lg text-gray-600 mb-6">
+                            요청하신 학습 내용은 **새 창**으로 열렸습니다.
+                        </p>
+                        <button onclick="renderInitialContent()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full transition duration-150 shadow-md">
+                            <i class="fas fa-arrow-left mr-2"></i> 초기 화면으로 돌아가기
+                        </button>
+                    </section>
+                `;
+                contentDisplay.innerHTML = newWindowHtml;
+                
+                // 1초 후 활성 상태 해제 (TOC 하이라이트 제거)
+                setTimeout(() => {
+                    currentLessonId = null;
+                    renderTOC();
+                }, 1000);
+
+                return;
+            }
+            // --- iframe 로드 처리 (isExternal: true) ---
+            else if (lesson.isExternal) {
+                
+                let noticeMessage = `이 단원은 외부 교육 콘텐츠를 내부 화면에 표시합니다. 로딩에 시간이 걸릴 수 있습니다.`;
+                let noticeIcon = `fas fa-exclamation-triangle mr-1 text-blue-500`;
+
+                if (id === 3) {
+                    noticeMessage = `YouTube 영상이 로드됩니다. 영상 시청 후 다음 단원으로 이동해 주세요.`;
+                    noticeIcon = `fab fa-youtube text-red-600 mr-1`;
+                } else if (id === 1) { // 1번 레슨도 외부 링크
+                    noticeMessage = `외부 전문 학습 자료가 로드됩니다. 한국 수어의 정의를 확인해 보세요.`;
+                    noticeIcon = `fas fa-graduation-cap text-purple-500 mr-1`;
+                }
+
+                 const iframeHtml = `
+                    <!-- iframe을 포함하는 섹션: h-full과 flex-col로 높이 확보 -->
+                    <section class="bg-white p-4 rounded-xl shadow-2xl h-full flex flex-col">
+                        <h2 class="text-3xl font-extrabold text-blue-700 mb-4 border-b pb-2 flex items-center">
+                            <i class="fas ${lesson.icon} mr-3"></i> ${lesson.title}
+                        </h2>
+                        <div class="bg-blue-50 p-3 rounded-lg text-sm text-gray-700 mb-4">
+                            <i class="${noticeIcon}"></i> ${noticeMessage}
+                        </div>
+                        <!-- iframe 컨테이너: flex-grow로 남은 공간 전체 사용 -->
+                        <div class="flex-grow min-h-0">
+                            <iframe 
+                                src="${lesson.url}" 
+                                class="w-full h-full border-0 rounded-lg shadow-inner" 
+                                title="${lesson.title} 외부 콘텐츠"
+                                ${id === 3 ? 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"' : ''}
+                            ></iframe>
+                        </div>
+                    </section>
+                `;
+                contentDisplay.innerHTML = iframeHtml;
+                return;
+            }
+
+            // --- 내부 콘텐츠 렌더링 (isExternal: false, targetBlank: false - 현재 2번 단원) ---
+            let lessonHtml = `
+                <!-- 레슨 상세 구역 -->
+                <section class="bg-white p-6 md:p-10 rounded-xl shadow-2xl">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-blue-700 mb-6 border-b-4 pb-3 border-blue-100 flex items-center">
+                        <i class="fas ${lesson.icon} mr-4"></i> ${lesson.title}
+                    </h2>
+                    
+                    <div class="space-y-8">
+            `;
+
+            lesson.content.forEach(item => {
+                if (item.type === 'heading') {
+                    lessonHtml += `
+                        <div class="mt-8 pt-4">
+                            <h3 class="text-2xl font-bold text-gray-800 border-l-4 border-blue-400 pl-3 mb-4">
+                                ${item.text}
+                            </h3>
+                        </div>
+                    `;
+                } else if (item.type === 'text') {
+                    lessonHtml += `
+                        <div class="bg-gray-50 p-4 rounded-lg shadow-inner">
+                            <p class="text-lg text-gray-700">
+                                <span class="font-bold text-blue-500 mr-2">동작 설명:</span> ${item.text}
+                            </p>
+                        </div>
+                    `;
+                } else if (item.type === 'example') {
+                    lessonHtml += `
+                        <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-400">
+                            <p class="text-md text-gray-700">
+                                <span class="font-bold text-yellow-600 mr-2"><i class="fas fa-lightbulb"></i> 학습 팁:</span> ${item.text}
+                            </p>
+                        </div>
+                    `;
+                }
+            });
+
+            lessonHtml += `
+                    </div>
+                </section>
+            `;
+            contentDisplay.innerHTML = lessonHtml;
+        }
+
+        // 7. 네비게이터용: 목차(TOC)로 스크롤하는 함수 추가
+        function scrollToTOC() {
+            const tocSidebar = document.getElementById('toc-sidebar');
+            if (tocSidebar) {
+                // toc-sidebar의 위치로 부드럽게 스크롤
+                tocSidebar.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' // 화면의 시작 부분에 맞춤
+                });
+            }
+        }
+
+        // 8. 입력 완료 버튼 리스너 설정 함수
+        function setupInputListener() {
+            const inputBtn = document.getElementById('inputCompleteBtn');
+            const inputField = document.getElementById('ccc01');
+            const outputArea = document.getElementById('outputArea1');
+
+            if (inputBtn && inputField && outputArea) {
+                inputBtn.addEventListener('click', () => {
+                    const sentence = inputField.value.trim();
+                    if (sentence) {
+                        // 입력된 문장을 출력 영역에 표시
+                        outputArea.innerHTML = `<span class="font-bold text-blue-600">입력된 문장:</span> ${sentence}`;
+                        console.log("입력된 문장:", sentence);
+                        
+                        // 입력 필드 초기화
+                        inputField.value = '';
+
+                    } else {
+                        outputArea.innerHTML = `<span class="text-red-500">문장을 입력해 주세요.</span>`;
+                    }
+                });
+            }
+        }
+
+
+        // 9. 초기화 함수
+        window.onload = function() {
+            renderTOC(); // 목차 렌더링
+            renderInitialContent(); // 초기 소개 내용 렌더링
+            setupInputListener(); // 새로 추가된 입력 리스너 설정
+        };
+
+    </script>
+</body>
+</html>
